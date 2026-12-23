@@ -1,0 +1,9 @@
+# Notebook 09: continued SFT (cross-entropy) on the same 3,321 teacher answers as off-policy KD.
+method: sft_continued
+model_dir: runs/s1_teacher/final
+pool: runs/pools/kd_pool.jsonl
+output_dir: runs/sft_continued
+lr: 5.0e-5
+batch: 16
+epochs: 1
+save_every: 20

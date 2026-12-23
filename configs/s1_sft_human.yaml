@@ -1,0 +1,12 @@
+# Notebook 03: cold-start SFT on the human solutions of the same 1,000 problems (S1-Human control).
+source: human
+sft_traces: runs/teacher_traces/sft_nonthinking.jsonl
+data_dir: data
+output_dir: runs/s1_human
+lora_r: 32
+lora_alpha: 64
+lr: 1.0e-4
+epochs: 2
+micro_batch: 2
+accum: 8
+max_len: 4096

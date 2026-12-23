@@ -1,0 +1,19 @@
+# Notebook 04c: DAPO with G=8 and bounded dynamic sampling, 32 completions per step, 1,000 steps.
+model_dir: runs/s1_teacher/final
+pool: runs/pools/rl_pool.jsonl
+output_dir: runs/dapo_dyn_g8
+lr: 1.0e-5
+micro_batch: 2
+accum: 16
+num_generations: 8
+num_iterations: 2
+max_steps: 1000
+temperature: 1.0
+max_completion: 4096
+buffer: 768
+eps_low: 0.2
+eps_high: 0.28
+vllm_mem: 0.30
+dyn_extra_prompts: 4
+dyn_max_extra: 3
+dyn_min_rounds: 1

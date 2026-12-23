@@ -1,0 +1,13 @@
+key,label,family,greedy,avg4,pass4,truncated_pct,train_gpu_h,cumulative_gpu_h,eval_gpu_h,hf_model,revision
+teacher_nonthinking,Teacher (Qwen3-8B),reference,83.6,83.2,92.8,6.0,,,0.31,Qwen/Qwen3-8B-AWQ,4da05a8edb55c6046cce958586c33b61da07bb79
+student_base,Base student,reference,37.8,26.5,57.6,31.0,,0,0.41,Qwen/Qwen3-1.7B-Base,ea980cb0a6c2ae4b936e82123acc929f1cec04c1
+s1_human,SFT (human),SFT,38.0,32.0,55.0,9.0,0.09,0.09,0.05,Samreth/qwen3-1.7b-s1-human,f0bd519370d1adfea5207884eaac51c756884625
+s1_teacher,SFT (teacher),SFT,61.8,63.2,78.8,16.0,0.11,0.46,0.15,Samreth/qwen3-1.7b-s1-teacher,ca71770ee32be88d63e5b19d0eee939c6609f639
+sft_continued,Continued SFT,SFT,64.6,63.2,79.6,14.4,0.29,0.75,0.16,Samreth/qwen3-1.7b-sft-continued,f1f36eb975917b1becf67c01e885d3d7d246d720
+kd_offpolicy,Off-policy KD,Distillation,63.8,65.4,80.2,15.8,0.42,0.88,0.19,Samreth/qwen3-1.7b-kd-offpolicy,7f8c345278214428de9b8f9d2840e2224722724b
+kd_onpolicy,On-policy KD,Distillation,66.6,68.0,82.8,14.4,6.29,6.75,0.15,Samreth/qwen3-1.7b-kd-onpolicy,1c8214708f94a0e6ab53cf705aa39647d324d9d8
+opsd,OPSD (clip),Distillation,43.2,41.8,54.8,20.8,7.11,7.57,0.19,Samreth/qwen3-1.7b-opsd,779fc3b1f2dce81c50893b253b7eebbdbbebfa43
+opsd_noclip,OPSD (no clip),Distillation,62.8,60.9,79.0,20.0,7.76,8.22,0.20,Samreth/qwen3-1.7b-opsd-noclip,9fa3269f4d9338087ca9683b3421b6fa1da5530d
+sdpo_frozen,SDPO (frozen teacher),RL,63.2,62.0,78.8,20.0,9.54,10.00,0.18,Samreth/qwen3-1.7b-sdpo-frozen,5f672a831b4c361065883c4eafa078a11433420b
+dapo,DAPO (G=4),RL,65.0,62.7,78.2,18.8,6.54,7.00,0.14,Samreth/qwen3-1.7b-dapo,ce331f8eeebc5e96a45d08ad96be0550b7bef344
+dapo_dyn_g8,DAPO (dynamic G=8),RL,65.8,65.6,80.0,15.2,14.32,14.78,0.18,Samreth/qwen3-1.7b-dapo-dynamic-g8,c39c85d3202cce751d7913eb6814b165e81e22b4

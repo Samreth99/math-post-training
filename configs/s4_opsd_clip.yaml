@@ -1,0 +1,13 @@
+# Notebook 07: on-policy self-distillation, per-entry clipped forward KL (tau = 1e-6).
+method: opsd
+model_dir: runs/s1_teacher/final
+pool: runs/pools/opsd_pool.jsonl
+output_dir: runs/opsd_clip
+lr: 5.0e-5
+batch: 16
+epochs: 1
+save_every: 20
+temperature: 1.0
+cap: 4096
+reuse: 2
+clip: 1.0e-6

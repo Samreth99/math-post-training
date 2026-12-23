@@ -1,0 +1,12 @@
+# Notebook 06: on-policy KD - reverse KL to Qwen3-8B on student samples (T=1).
+method: kd_onpolicy
+model_dir: runs/s1_teacher/final
+pool: runs/pools/kd_pool.jsonl
+output_dir: runs/kd_onpolicy
+lr: 5.0e-5
+batch: 16
+epochs: 1
+save_every: 20
+temperature: 1.0
+cap: 4096
+reuse: 2

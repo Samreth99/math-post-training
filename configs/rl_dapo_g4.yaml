@@ -1,0 +1,16 @@
+# Notebook 04: DAPO-style GRPO, G=4, 16 completions per step, 1,660 steps.
+model_dir: runs/s1_teacher/final
+pool: runs/pools/rl_pool.jsonl
+output_dir: runs/dapo
+lr: 1.0e-5
+micro_batch: 2
+accum: 8
+num_generations: 4
+num_iterations: 2
+temperature: 1.0
+max_completion: 4096
+buffer: 768
+eps_low: 0.2
+eps_high: 0.28
+vllm_mem: 0.30
+dyn_max_extra: 0

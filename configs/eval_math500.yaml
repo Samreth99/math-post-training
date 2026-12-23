@@ -1,0 +1,20 @@
+# Notebook 10: shared MATH-500 protocol. Every model is pinned to the Hub commit that was evaluated.
+problems: data/math500.jsonl
+output_dir: runs/eval
+max_tokens: 4096
+max_model_len: 8192
+greedy: {temperature: 0.0}
+sampling: {n: 4, temperature: 0.6, top_p: 0.95, top_k: 20}
+models:
+  teacher_nonthinking: {model: Qwen/Qwen3-8B-AWQ, revision: 4da05a8edb55c6046cce958586c33b61da07bb79, dtype: float16, label: Teacher (Qwen3-8B)}
+  student_base:  {model: Qwen/Qwen3-1.7B-Base, revision: ea980cb0a6c2ae4b936e82123acc929f1cec04c1, label: Base student}
+  s1_human:      {model: Samreth/qwen3-1.7b-s1-human, revision: f0bd519370d1adfea5207884eaac51c756884625, label: SFT (human)}
+  s1_teacher:    {model: Samreth/qwen3-1.7b-s1-teacher, revision: ca71770ee32be88d63e5b19d0eee939c6609f639, label: SFT (teacher)}
+  kd_offpolicy:  {model: Samreth/qwen3-1.7b-kd-offpolicy, revision: 7f8c345278214428de9b8f9d2840e2224722724b, label: Off-policy KD}
+  kd_onpolicy:   {model: Samreth/qwen3-1.7b-kd-onpolicy, revision: 1c8214708f94a0e6ab53cf705aa39647d324d9d8, label: On-policy KD}
+  opsd:          {model: Samreth/qwen3-1.7b-opsd, revision: 779fc3b1f2dce81c50893b253b7eebbdbbebfa43, label: OPSD (clip)}
+  opsd_noclip:   {model: Samreth/qwen3-1.7b-opsd-noclip, revision: 9fa3269f4d9338087ca9683b3421b6fa1da5530d, label: OPSD (no clip)}
+  sft_continued: {model: Samreth/qwen3-1.7b-sft-continued, revision: f1f36eb975917b1becf67c01e885d3d7d246d720, label: Continued SFT}
+  dapo:          {model: Samreth/qwen3-1.7b-dapo, revision: ce331f8eeebc5e96a45d08ad96be0550b7bef344, label: DAPO (G=4)}
+  dapo_dyn_g8:   {model: Samreth/qwen3-1.7b-dapo-dynamic-g8, revision: c39c85d3202cce751d7913eb6814b165e81e22b4, label: DAPO (dynamic G=8)}
+  sdpo_frozen:   {model: Samreth/qwen3-1.7b-sdpo-frozen, revision: 5f672a831b4c361065883c4eafa078a11433420b, label: SDPO (frozen teacher)}

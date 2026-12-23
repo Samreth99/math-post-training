@@ -1,0 +1,10 @@
+# Notebook 05: off-policy KD - reverse KL to Qwen3-8B on its own (fixed) answers.
+method: kd_offpolicy
+model_dir: runs/s1_teacher/final     # or Samreth/qwen3-1.7b-s1-teacher with model_revision below
+model_revision: null
+pool: runs/pools/kd_pool.jsonl
+output_dir: runs/kd_offpolicy
+lr: 5.0e-5
+batch: 16
+epochs: 1
+save_every: 20

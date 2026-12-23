@@ -1,0 +1,16 @@
+# Notebook 08: SDPO with an EMA teacher (rate 0.05). Collapsed around step 114.
+model_dir: runs/s1_teacher/final
+pool: runs/pools/sdpo_pool.jsonl
+output_dir: runs/sdpo_ema005
+teacher_kind: ema
+ema_rate: 0.05
+sync_steps: 1
+lr: 1.0e-5
+micro_batch: 2
+accum: 8
+num_generations: 4
+num_iterations: 2
+topk: 100
+alpha: 0.5
+is_clip: 2.0
+max_reprompt: 10240

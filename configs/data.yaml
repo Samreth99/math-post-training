@@ -1,0 +1,11 @@
+# Notebook 00: leakage-free MATH partitions (published as dataset revision 6291ad62).
+output_dir: data
+seed: 42
+n_validation: 200
+n_sft_candidates: 3000
+n_kd_candidates: 3600
+target_sft: 1000
+difficulty_weights: {1: 0.10, 2: 0.15, 3: 0.25, 4: 0.30, 5: 0.20}
+near_dup_vs_math500: 0.85    # TF-IDF char 3-5-gram cosine
+near_dup_inside_pool: 0.95
+max_prefix_gap_pp: 2.0

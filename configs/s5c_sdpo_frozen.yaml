@@ -1,0 +1,14 @@
+# Notebook 08c: SDPO with the frozen S1-Teacher as teacher. Completed 1,660 steps.
+model_dir: runs/s1_teacher/final
+pool: runs/pools/sdpo_pool.jsonl
+output_dir: runs/sdpo_frozen
+teacher_kind: base
+lr: 1.0e-5
+micro_batch: 2
+accum: 8
+num_generations: 4
+num_iterations: 2
+topk: 100
+alpha: 0.5
+is_clip: 2.0
+max_reprompt: 10240

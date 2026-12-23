@@ -1,0 +1,11 @@
+# Notebook 02: Qwen3-8B-AWQ non-thinking traces (published as revision 4b2d5ee1).
+data_dir: data
+output_dir: runs/teacher_traces
+data_revision: 6291ad628c99cdb3444356ad85a3b62b84ab9835
+thinking: false
+sampling: {temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0.0, presence_penalty: 0.0, max_tokens: 2048}
+chunk_size: 256
+session_hours: 3.5
+gpu_memory_utilization: 0.90
+max_model_len: 8192
+hub_repo: null               # e.g. <hf-user>/math-reasoning-teacher-traces to push shards as they are written

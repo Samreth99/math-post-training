@@ -1,0 +1,4 @@
+run,rollout_acc_%,truncated_%,mean_tokens,reprompted_%,success_groups_%,grad_norm,collapse_step,zero_signal_steps
+"S5: EMA teacher, rate 0.05",0.0,99.58,4086.56,0.0,0.0,0.0,114,898/1060
+"S5b: EMA teacher, rate 0.01",6.25,92.5,3894.74,15.42,19.17,0.0,348,38/460
+S5c: frozen teacher,72.71,4.38,878.54,87.08,88.75,0.03,,2/1660

@@ -1,0 +1,115 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "math-post-training"
+version = "1.0.0"
+description = "Distilling mathematical reasoning from Qwen3-8B into Qwen3-1.7B: SFT, off/on-policy KD, self-distillation (OPSD, SDPO) and RLVR (DAPO) in one reproducible pipeline."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kungsamreth SOK" }]
+keywords = [
+    "knowledge-distillation",
+    "llm",
+    "reasoning",
+    "reinforcement-learning",
+    "self-distillation",
+    "grpo",
+    "dapo",
+    "math",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Core dependencies are CPU-only: grading, data preparation logic, metrics and reporting.
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyyaml>=6.0",
+    "math-verify[antlr4_13_2]==0.9.0",
+]
+
+[project.optional-dependencies]
+data = ["scikit-learn>=1.6", "datasets>=4.0", "huggingface_hub>=1.0"]
+plots = ["matplotlib>=3.9"]
+# GPU stacks used in the experiments. They pin different PyTorch builds and cannot be
+# installed into the same environment (see docs/reproducibility.md).
+kd = [
+    "torch==2.15.0",
+    "transformers==5.23.0",
+    "peft==0.22.0",
+    "accelerate==1.16.0",
+    "datasets==5.2.0",
+    "gptqmodel==7.14.0",
+    "optimum>=1.24",
+    "huggingface_hub>=1.0",
+]
+rl = [
+    "vllm==0.34.0",
+    "transformers==5.22.2",
+    "trl[vllm]==1.19.0",
+    "peft==0.22.0",
+    "accelerate==1.16.0",
+    "datasets==5.2.0",
+    "huggingface_hub>=1.0",
+    "matplotlib>=3.9",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "pre-commit>=3.7",
+    "scikit-learn>=1.6",
+    "matplotlib>=3.9",
+]
+
+[project.scripts]
+mpt = "math_post_training.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/math_post_training"]
+
+[tool.uv]
+conflicts = [[{ extra = "kd" }, { extra = "rl" }]]
+no-build-isolation-package = ["gptqmodel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["slow: tests that build tiny models on CPU (a few seconds each)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "NPY", "PD002"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "SIM108"]
+
+[tool.ruff.lint.per-file-ignores]
+# Frozen grader: byte-identical to the notebooks, guarded by a source-hash test.
+"src/math_post_training/grading.py" = ["ALL"]
+
+[tool.ruff.format]
+# Reformatting the frozen grader would change its source hash.
+exclude = ["src/math_post_training/grading.py"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+exclude = ["src/math_post_training/grading.py"]
+
+[tool.coverage.run]
+source = ["math_post_training"]
