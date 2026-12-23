@@ -2,9 +2,17 @@
 
 **Accuracy, computational cost, and training stability of ten post-training recipes, compared under one protocol.**
 
-[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![CI](https://github.com/Samreth99/math-post-training/actions/workflows/ci.yml/badge.svg)](https://github.com/Samreth99/math-post-training/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776AB?logo=python&logoColor=white)
 [![Report](https://img.shields.io/badge/report-PDF-B31B1B)](docs/report.pdf)
+
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.15-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org)
+[![Transformers](https://img.shields.io/badge/🤗_Transformers-5.23-FFD21E)](https://github.com/huggingface/transformers)
+[![TRL](https://img.shields.io/badge/🤗_TRL-1.19-FFD21E)](https://github.com/huggingface/trl)
+[![PEFT](https://img.shields.io/badge/🤗_PEFT_%28LoRA%29-0.22-FFD21E)](https://github.com/huggingface/peft)
+[![vLLM](https://img.shields.io/badge/vLLM-0.34-30A2FF)](https://github.com/vllm-project/vllm)
+[![Math-Verify](https://img.shields.io/badge/Math--Verify-0.9.0-6E40C9)](https://github.com/huggingface/Math-Verify)
+[![Ruff](https://img.shields.io/badge/code_style-ruff-D7FF64?logo=ruff&logoColor=black)](https://github.com/astral-sh/ruff)
 
 This project transfers mathematical reasoning from **Qwen3-8B-AWQ** (teacher) to **Qwen3-1.7B-Base** (student). Every method
 starts from the same supervised checkpoint, trains on the same question pool and is graded by the same frozen verifier on

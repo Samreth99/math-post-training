@@ -9,19 +9,20 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  RUFF_VERSION: "0.17.8"
+
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/ruff-action@v3
-        with:
-          version: "0.17.8"
-          args: "check src tests"
-      - uses: astral-sh/ruff-action@v3
-        with:
-          version: "0.17.8"
-          args: "format --check src tests"
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      # Only the package and its tests are linted; notebooks are kept as the original experimental record.
+      - name: Ruff check
+        run: uvx ruff@${RUFF_VERSION} check src tests
+      - name: Ruff format
+        run: uvx ruff@${RUFF_VERSION} format --check src tests
 
   test:
     runs-on: ubuntu-latest
@@ -30,17 +31,18 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ matrix.python-version }}
+          activate-environment: true # creates and activates .venv
           enable-cache: true
+          cache-dependency-glob: pyproject.toml
       - name: Install (CPU-only PyTorch)
         run: |
-          uv venv
           uv pip install torch --index-url https://download.pytorch.org/whl/cpu
           uv pip install -e ".[dev,data]" transformers peft
       - name: Verify frozen grader
-        run: uv run --no-sync mpt verify-grader
+        run: mpt verify-grader
       - name: Tests
-        run: uv run --no-sync pytest --cov --cov-report=term-missing:skip-covered
+        run: pytest --cov --cov-report=term-missing:skip-covered
